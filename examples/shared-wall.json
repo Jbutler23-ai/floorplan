@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "name": "Two rooms",
+  "width": 8000,
+  "height": 5000,
+  "rooms": [
+    {
+      "id": "r1",
+      "name": "West",
+      "kind": "living",
+      "x": 0,
+      "y": 0,
+      "w": 4000,
+      "h": 5000
+    },
+    {
+      "id": "r2",
+      "name": "East",
+      "kind": "work",
+      "x": 4000,
+      "y": 0,
+      "w": 4000,
+      "h": 5000
+    }
+  ],
+  "doors": [
+    {
+      "id": "d1",
+      "a": "r1",
+      "b": "r2",
+      "center": 1500,
+      "width": 900
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Floorplan</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+          <rect width="30" height="30" rx="8" fill="#2463df" />
+          <path
+            d="M6 24V6H24V24H15V15H6M15 6V11M15 15H20M10 24H5"
+            fill="none"
+            stroke="white"
+            stroke-width="2.4"
+          /></svg
+        >Floorplan
+      </div>
+      <div class="file-title">
+        <button id="rename" class="text-button" title="Rename plan">
+          <span id="plan"></span><i data-icon="pencil"></i>
+        </button>
+        <small id="save-state"></small>
+      </div>
+      <div class="group history">
+        <button id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><i data-icon="undo"></i></button>
+        <button id="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">
+          <i data-icon="redo"></i>
+        </button>
+      </div>
+      <div class="files">
+        <button id="new" title="New plan"><i data-icon="plus"></i>New</button>
+        <button id="open" title="Open JSON"><i data-icon="folder"></i>Open</button>
+        <input type="file" id="import" accept=".json,application/json" hidden />
+        <button id="save" title="Save editable JSON"><i data-icon="save"></i>Save</button>
+        <button id="export" class="primary" title="Download a drawing">
+          <i data-icon="download"></i>Export SVG
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="workspace" aria-label="Drawing">
+        <div class="tools">
+          <div id="modes" class="float">
+            <button data-mode="select" title="Select rooms and drag walls (V)">
+              <i data-icon="cursor"></i>Select
+            </button>
+            <button data-mode="split" title="Divide a room (S)"><i data-icon="split"></i>Split</button>
+            <button data-mode="door" title="Place a door (D)"><i data-icon="door"></i>Door</button>
+            <button data-mode="join" title="Join rooms (J)"><i data-icon="join"></i>Join</button>
+          </div>
+          <div class="float" id="view">
+            <button id="minus" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+            <button id="fit" title="Fit drawing">100%</button>
+            <button id="plus" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+            <button id="pan" title="Pan (or hold Space and drag)" aria-label="Pan">
+              <i data-icon="hand"></i>
+            </button>
+          </div>
+        </div>
+        <div id="viewport">
+          <svg
+            id="drawing"
+            xmlns="http://www.w3.org/2000/svg"
+            role="group"
+            aria-label="Floor plan"
+          ></svg>
+        </div>
+        <div class="lower">
+          <label><input id="show-furniture" type="checkbox" checked /> Furniture</label>
+          <label><input id="dimensions" type="checkbox" checked /> Dimensions</label>
+          <span id="scale"></span>
+        </div>
+        <div id="notice" role="status" aria-live="polite" hidden></div>
+      </section>
+      <aside>
+        <div id="inspector"></div>
+        <section class="schedule">
+          <div class="sub">Rooms <span id="count"></span> <span class="right">Area</span></div>
+          <div id="rooms"></div>
+        </section>
+        <div class="total">Total floor area <strong id="total"></strong></div>
+      </aside>
+    </main>
+    <footer>
+      <i data-icon="info"></i><span id="tip"></span
+      ><button class="text-button" id="help"><i data-icon="keys"></i>Shortcuts</button>
+    </footer>
+    <dialog id="modal">
+      <form id="dialog-form">
+        <div class="heading">
+          <h2 id="dialog-title"></h2>
+          <button id="close" type="button" aria-label="Close"><i data-icon="close"></i></button>
+        </div>
+        <div id="fields"></div>
+        <p id="problem" role="alert"></p>
+        <div class="actions">
+          <button type="button" id="cancel">Cancel</button
+          ><button id="submit" class="primary" type="submit">Create</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="src/geometry.js"></script>
+    <script src="src/example.js"></script>
+    <script src="src/editor.js"></script>
+    <script src="src/render.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>

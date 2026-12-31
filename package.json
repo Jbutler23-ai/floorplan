@@ -1,0 +1,8 @@
+{
+  "name": "floorplan",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Edit adjoining rooms in a rectangular floor plan.",
+  "scripts": {"test": "node --test tests/*.test.js"},
+  "engines": {"node": ">=20"}
+}
